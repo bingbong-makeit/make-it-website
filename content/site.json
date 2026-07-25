@@ -1,0 +1,113 @@
+{
+  "brand": {
+    "name": "Make it",
+    "logo": "assets/logo.svg",
+    "tagline": "Websites and promotional videos for businesses ready to stand out."
+  },
+  "seo": {
+    "title": "Make it — Websites & Promotional Videos",
+    "description": "Make it creates polished business websites and promotional videos designed to make brands stand out."
+  },
+  "navigation": {
+    "cta_text": "Start a project",
+    "cta_link": "#contact"
+  },
+  "hero": {
+    "eyebrow": "WEBSITES / PROMOTIONAL VIDEOS",
+    "headline_first": "We make brands",
+    "headline_highlight": "impossible to ignore.",
+    "description": "Make it creates polished websites and promotional videos for businesses that want to look sharper, communicate better and grow with confidence.",
+    "primary_button": "Explore our work",
+    "primary_link": "#work",
+    "secondary_button": "Start a project",
+    "secondary_link": "#contact",
+    "website_card_label": "WEBSITE",
+    "website_card_title": "Business-first design.",
+    "website_card_text": "Clear. Responsive. Memorable.",
+    "video_card_label": "MOTION",
+    "video_card_title": "Stories that move.",
+    "video_card_text": "Built for attention.",
+    "capabilities": [
+      "Business websites",
+      "Landing pages",
+      "Promotional videos",
+      "Campaign content"
+    ]
+  },
+  "work": {
+    "eyebrow": "SELECTED CONCEPTS",
+    "heading": "Work designed to start conversations.",
+    "description": "Explore sample projects showing how we approach business websites and promotional video content."
+  },
+  "services": {
+    "eyebrow": "WHAT WE DO",
+    "heading": "Simple services. Strong outcomes.",
+    "description": "Focused creative support for businesses that need a more convincing digital presence.",
+    "items": [
+      {
+        "number": "01",
+        "title": "Business websites",
+        "description": "High-quality websites that explain your offer clearly and make your business feel credible.",
+        "keywords": "Strategy / Design / Build"
+      },
+      {
+        "number": "02",
+        "title": "Landing pages",
+        "description": "Focused pages for campaigns, services, launches and lead generation.",
+        "keywords": "Message / Conversion / Mobile"
+      },
+      {
+        "number": "03",
+        "title": "Promotional videos",
+        "description": "Short, engaging videos made for social media, product promotion and business campaigns.",
+        "keywords": "Concept / Motion / Delivery"
+      }
+    ]
+  },
+  "process": {
+    "eyebrow": "OUR PROCESS",
+    "heading": "From rough idea to ready-to-share.",
+    "description": "A straightforward process designed to keep communication clear and progress visible.",
+    "items": [
+      {
+        "number": "01",
+        "title": "Discover",
+        "description": "We understand the business, audience and goal."
+      },
+      {
+        "number": "02",
+        "title": "Shape",
+        "description": "We define the direction, message and visual style."
+      },
+      {
+        "number": "03",
+        "title": "Create",
+        "description": "We build, refine and make every detail feel intentional."
+      },
+      {
+        "number": "04",
+        "title": "Launch",
+        "description": "We prepare the final work for the web or campaign."
+      }
+    ]
+  },
+  "contact": {
+    "eyebrow": "LET'S MAKE IT",
+    "heading": "Have something worth building?",
+    "description": "Tell us what you are working on. We will help shape the right website or promotional video for it.",
+    "email": "hello@makeit.example",
+    "whatsapp": "",
+    "location": "Dhaka, Bangladesh",
+    "submit_button": "Prepare enquiry",
+    "form_note": "This form opens the visitor's email app. Replace the email address before launch.",
+    "service_options": [
+      "Business website",
+      "Landing page",
+      "Promotional video",
+      "Not sure yet"
+    ]
+  },
+  "footer": {
+    "back_to_top": "Back to top ↑"
+  }
+}
