@@ -1,0 +1,174 @@
+media:
+  - name: images
+    label: Images
+    input: assets
+    output: /assets
+    categories: [image]
+    rename: safe
+  - name: videos
+    label: Videos
+    input: assets/videos
+    output: /assets/videos
+    categories: [video]
+    rename: safe
+
+content:
+  - name: site
+    label: Website Content
+    type: file
+    path: content/site.json
+    format: json
+    fields:
+      - name: brand
+        label: Brand
+        type: object
+        fields:
+          - { name: name, label: Website name, type: string, required: true }
+          - name: logo
+            label: Logo
+            type: image
+            options: { media: images }
+          - { name: tagline, label: Footer description, type: text }
+      - name: seo
+        label: Search Information
+        type: object
+        fields:
+          - { name: title, label: Browser title, type: string }
+          - { name: description, label: Search description, type: text }
+      - name: navigation
+        label: Navigation
+        type: object
+        fields:
+          - { name: cta_text, label: Main button text, type: string }
+          - { name: cta_link, label: Main button link, type: string }
+      - name: hero
+        label: Hero Section
+        type: object
+        fields:
+          - { name: eyebrow, label: Small heading, type: string }
+          - { name: headline_first, label: Headline first line, type: string }
+          - { name: headline_highlight, label: Highlighted headline, type: string }
+          - { name: description, label: Description, type: text }
+          - { name: primary_button, label: Primary button, type: string }
+          - { name: primary_link, label: Primary button link, type: string }
+          - { name: secondary_button, label: Secondary button, type: string }
+          - { name: secondary_link, label: Secondary button link, type: string }
+          - { name: website_card_label, label: Website card label, type: string }
+          - { name: website_card_title, label: Website card title, type: string }
+          - { name: website_card_text, label: Website card text, type: string }
+          - { name: video_card_label, label: Video card label, type: string }
+          - { name: video_card_title, label: Video card title, type: string }
+          - { name: video_card_text, label: Video card text, type: string }
+          - name: capabilities
+            label: Capability line
+            type: string
+            list: true
+      - name: work
+        label: Portfolio Heading
+        type: object
+        fields:
+          - { name: eyebrow, label: Small heading, type: string }
+          - { name: heading, label: Main heading, type: string }
+          - { name: description, label: Description, type: text }
+      - name: services
+        label: Services Section
+        type: object
+        fields:
+          - { name: eyebrow, label: Small heading, type: string }
+          - { name: heading, label: Main heading, type: string }
+          - { name: description, label: Description, type: text }
+          - name: items
+            label: Services
+            type: object
+            list:
+              collapsible:
+                collapsed: true
+                summary: "{number} — {title}"
+            fields:
+              - { name: number, label: Number, type: string }
+              - { name: title, label: Service name, type: string, required: true }
+              - { name: description, label: Description, type: text }
+              - { name: keywords, label: Keywords, type: string }
+      - name: process
+        label: Process Section
+        type: object
+        fields:
+          - { name: eyebrow, label: Small heading, type: string }
+          - { name: heading, label: Main heading, type: string }
+          - { name: description, label: Description, type: text }
+          - name: items
+            label: Process steps
+            type: object
+            list:
+              collapsible:
+                collapsed: true
+                summary: "{number} — {title}"
+            fields:
+              - { name: number, label: Number, type: string }
+              - { name: title, label: Step name, type: string, required: true }
+              - { name: description, label: Description, type: text }
+      - name: contact
+        label: Contact Section
+        type: object
+        fields:
+          - { name: eyebrow, label: Small heading, type: string }
+          - { name: heading, label: Main heading, type: string }
+          - { name: description, label: Description, type: text }
+          - { name: email, label: Business email, type: string, required: true }
+          - { name: whatsapp, label: WhatsApp number, type: string }
+          - { name: location, label: Location, type: string }
+          - { name: submit_button, label: Form button text, type: string }
+          - { name: form_note, label: Form note, type: text }
+          - name: service_options
+            label: Form service options
+            type: string
+            list: true
+      - name: footer
+        label: Footer
+        type: object
+        fields:
+          - { name: back_to_top, label: Back-to-top text, type: string }
+
+  - name: projects
+    label: Portfolio Projects
+    type: file
+    path: content/projects.json
+    format: json
+    list: true
+    fields:
+      - { name: title, label: Project title, type: string, required: true }
+      - name: type
+        label: Project type
+        type: select
+        required: true
+        options:
+          values:
+            - { name: website, label: Website }
+            - { name: video, label: Promotional video }
+      - { name: category, label: Small category label, type: string }
+      - { name: description, label: Internal description, type: text }
+      - name: thumbnail
+        label: Thumbnail image
+        type: image
+        required: true
+        options: { media: images }
+      - { name: alt, label: Image description, type: string }
+      - { name: link, label: Website or demo link, type: string }
+      - name: video_file
+        label: Uploaded video
+        type: file
+        options:
+          media: videos
+          categories: [video]
+      - { name: video_url, label: YouTube or Vimeo link, type: string }
+      - { name: button, label: Button wording, type: string }
+      - { name: order, label: Display order, type: number }
+      - { name: published, label: Show on website, type: boolean }
+      - { name: new_tab, label: Open website in new tab, type: boolean }
+
+settings:
+  commit:
+    templates:
+      create: "content: add {name}"
+      update: "content: update {name}"
+      delete: "content: remove {name}"
