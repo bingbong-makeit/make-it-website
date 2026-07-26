@@ -81,5 +81,29 @@ const modal=qs('.video-modal'),modalVideo=qs('#modalVideo'),modalTitle=qs('#moda
 document.addEventListener('click',e=>{const card=e.target.closest('.video-project');if(!card)return;modalTitle.textContent=card.dataset.title;modalVideo.src=normalPath(card.dataset.video);modal.classList.add('open');modal.setAttribute('aria-hidden','false');modalVideo.play().catch(()=>{})});
 qs('.modal-close')?.addEventListener('click',closeModal);qs('.modal-backdrop')?.addEventListener('click',closeModal);window.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
 document.addEventListener('pointermove',e=>{const btn=e.target.closest('.magnetic');if(!btn)return;const r=btn.getBoundingClientRect();btn.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.08}px,${(e.clientY-r.top-r.height/2)*.1}px)`});document.addEventListener('pointerout',e=>{const btn=e.target.closest('.magnetic');if(btn)btn.style.transform=''});
-qs('#contactForm')?.addEventListener('submit',e=>{e.preventDefault();const data=new FormData(e.currentTarget);const subject=encodeURIComponent(`Project enquiry: ${data.get('service')}`);const body=encodeURIComponent(`Name: ${data.get('name')}\nContact: ${data.get('contact')}\nService: ${data.get('service')}\n\nProject details:\n${data.get('message')}`);window.location.href=`mailto:${siteEmail}?subject=${subject}&body=${body}`});
+qs('#contactForm')?.addEventListener('submit', async e => {
+  e.preventDefault();
+  const form = e.currentTarget;
+  const data = new FormData(form);
+  data.append('access_key', '207c0c4a-794c-4edc-8d8c-eeb3b63f173d');
+  data.append('subject', `Project enquiry: ${data.get('service')}`);
+  const noteEl = qs('#formNote');
+  if (noteEl) noteEl.textContent = 'Sending...';
+  try {
+    const res = await fetch('https://api.web3forms.com/submit', {
+      method: 'POST',
+      headers: { Accept: 'application/json' },
+      body: data,
+    });
+    const result = await res.json();
+    if (result.success) {
+      form.reset();
+      if (noteEl) noteEl.textContent = "Thanks — we've received your enquiry and will be in touch shortly.";
+    } else {
+      if (noteEl) noteEl.textContent = 'Something went wrong. Please try again.';
+    }
+  } catch {
+    if (noteEl) noteEl.textContent = 'Something went wrong. Please try again.';
+  }
+});
 const year=qs('#year');if(year)year.textContent=new Date().getFullYear();observeReveals();loadCMS();
